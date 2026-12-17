@@ -65,7 +65,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 async def web_server(): app = web.Application()
         
-      runner = web.AppRunner(app)
+runner = web.AppRunner(app)
 
 await runner.setup()
 site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get('PORT', 8080)))
