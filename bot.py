@@ -63,7 +63,7 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-    async def web_server(): app = web.Application()
+async def web_server(): app = web.Application()
         
       runner = web.AppRunner(app)
 
