@@ -1,3 +1,5 @@
+import os
+from aiohttp import web
 import asyncio
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
@@ -61,4 +63,10 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
-      
+    async def web_server(): app = web.Application()
+        
+      runner = web.AppRunner(app)
+
+await runner.setup()
+site = web.TCPSite(runner, '0.0.0.0', int(os.environ.get('PORT', 8080)))
+await site.start()
